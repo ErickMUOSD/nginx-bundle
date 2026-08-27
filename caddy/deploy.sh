@@ -82,7 +82,7 @@ case "$CADDY_CONFIG" in
     *.json) ADAPTER_ARGS="" ;;
     *)      ADAPTER_ARGS="--adapter caddyfile" ;;
 esac
-RELOAD_CMD="${RELOAD_CMD:-caddy reload --config '$CADDY_CONFIG' $ADAPTER_ARGS}"
+RELOAD_CMD="${RELOAD_CMD:-caddy reload --config '$CADDY_CONFIG' $ADAPTER_ARGS --force} "
 
 # ── 1. Sanity: the staged files exist and are non-empty ──────────────────────────────────────────
 if [ ! -s "$CERT_FILE" ]; then fail "staged certificate missing or empty: $CERT_FILE"; exit 1; fi
